@@ -4,9 +4,15 @@ Upload PDFs and ask questions. DocPilot answers from your documents with **page-
 
 **Live demo:** [docpilot-eta.vercel.app](https://docpilot-eta.vercel.app) · **Stack:** LangGraph · Groq (gpt-oss-120b / 20b) · Gemini embeddings · Supabase pgvector · Tavily · FastAPI · Vercel
 
-![DocPilot answering from a 100-page report, with the cited table highlighted in the built-in PDF viewer](docs/screenshot-desktop.png)
+![DocPilot live: a cited answer, with the passage highlighted on page 5 in the built-in PDF viewer](docs/screenshot-live-desktop.png)
 
-<p align="center"><img src="docs/screenshot-hybrid-answer.png" width="640" alt="A hybrid answer: PDF facts cited with green P tags, web facts with amber W tags"></p>
+<p align="center">
+  <img src="docs/screenshot-hybrid-answer.png" width="560" alt="A hybrid answer: PDF facts cited with green P tags, web facts with amber W tags">
+  &nbsp;
+  <img src="docs/screenshot-mobile.png" width="200" alt="DocPilot on a phone">
+</p>
+
+<p align="center"><img src="docs/screenshot-desktop.png" width="720" alt="Answering from a 100-page report, with the cited table highlighted"></p>
 
 ## Features
 
