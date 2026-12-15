@@ -437,9 +437,9 @@ for short answers.
 
 
 def _messages_for_answer(state: AgentState, pdf_ctx: str, web_ctx: str) -> list[dict[str, str]]:
+    # No chat history here: `condense` already turned follow-ups into a standalone question, and
+    # earlier answers in the history would let facts from deselected/deleted documents leak back in.
     msgs: list[dict[str, str]] = [{"role": "system", "content": ANSWER_PROMPT}]
-    for m in (state.get("history") or [])[-4:]:
-        msgs.append({"role": m["role"], "content": m["content"][:1500]})
     parts = []
     if pdf_ctx:
         parts.append(f"PDF context:\n{pdf_ctx}")

@@ -284,3 +284,17 @@ def test_native_model_citation_styles_are_normalised():
 def test_zero_width_characters_inside_tags_are_tolerated():
     text, cited = ground_citations("Scaling helps [​P1]. FAISS [﻿P2] by FAIR.", {"P1", "P2"})
     assert cited == ["P1", "P2"] and text == "Scaling helps [P1]. FAISS [P2] by FAIR."
+
+
+async def test_answer_step_never_sees_chat_history():
+    """Earlier answers must not leak facts from documents the user has since deselected."""
+    answer = FakeAnswerLLM("Repo rate 6.50 percent [P1].")
+    svc = make_services(answer=answer, fast=FakeFastLLM(condense="What is the repo rate?"))
+    await add_doc(svc, S, "policy.pdf", POLICY)
+    history = [
+        {"role": "user", "content": "What is the Orion budget?"},
+        {"role": "assistant", "content": "The Orion budget is 4.2 million [P1]."},
+    ]
+    await run(svc, "And the repo rate?", history=history)
+    sent = " ".join(m["content"] for m in answer.calls[0])
+    assert "Orion" not in sent and [m["role"] for m in answer.calls[0]] == ["system", "user"]
