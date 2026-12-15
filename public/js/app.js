@@ -504,6 +504,8 @@ async function ask(question, { replaceId = null } = {}) {
     botIndex = S.messages.findIndex((m) => m.id === replaceId);
     bot = { id: uid(), role: "assistant", content: "", status: "streaming", steps: [], question };
     S.messages[botIndex] = bot;
+    // The new answer has a new id: swap the old card out now so later patches find it.
+    document.querySelector(`.msg-bot[data-id="${CSS.escape(replaceId)}"]`)?.replaceWith(renderBot(bot));
   } else {
     if (!S.messages.length) $("messages").replaceChildren();
     const user = { id: uid(), role: "user", content: question };
