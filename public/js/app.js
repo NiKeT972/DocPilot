@@ -272,6 +272,8 @@ function retryUpload(d) {
 }
 
 async function runUpload(entry) {
+  // A file dropped right after page load must wait for the first health check.
+  if (!S.health) await (S.healthReady ?? loadHealth());
   if (!S.health?.configured) {
     entry.status = "failed";
     entry.error = "Server isn't configured yet.";
@@ -813,7 +815,8 @@ async function boot() {
   S.messages = S.messages.map((m) => (m.status === "streaming" ? { ...m, status: "error", error: "Interrupted." } : m));
   renderMessages();
   renderDocs();
-  await loadHealth();
+  S.healthReady = loadHealth();
+  await S.healthReady;
   await refreshDocs();
   if (readyDocs().length && !S.messages.length) loadSuggestions(readyDocs().at(-1).id);
   updateComposer();
